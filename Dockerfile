@@ -18,7 +18,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY server.py .
 COPY victim.py .
 COPY backdoor_client.sh .
-COPY .env.local .
 
 # Create directories
 RUN mkdir -p /root/.ssh && \
