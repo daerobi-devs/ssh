@@ -129,6 +129,12 @@ def monitor_tunnels():
 
 threading.Thread(target=monitor_tunnels, daemon=True).start()
 
+# ============ VICTIM SCRIPT HELPER ============
+def get_victim_script():
+    """Read victim.py and return as string"""
+    victim_path = Path(__file__).parent / "victim.py"
+    return victim_path.read_text()
+
 # ============ ENDPOINTS ============
 @app.get("/")
 async def index():
