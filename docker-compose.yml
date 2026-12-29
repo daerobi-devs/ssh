@@ -1,0 +1,30 @@
+services:
+  ssh-backdoor:
+    build: .
+    container_name: ssh_backdoor
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+      - "443:443/tcp"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8000
+      - SSH_DOMAIN=ssh.kampushost.biz.id
+      - SSH_REVERSE_PORT=443
+      - DAEROOM_API_KEY=daeroom_sk_live_sshbackdoor_aace42df4d39fdacd460277b666a95cbb46d
+      - DAEROOM_READONLY_KEY=daeroom_rk_live_sshbackdoor_dcf64b76689acfbe56f99802fbe483dfb91d
+      - DAEROOM_URL=https://apiv1.daeroom.my.id
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/stats"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - backdoor-net
+
+networks:
+  backdoor-net:
+    driver: bridge
